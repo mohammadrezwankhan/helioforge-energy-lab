@@ -22,7 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "httpx2==2.16.2", "ruff>=0.12,<1", "pytest-cov>=6,<8"]
-ai = ["openai-agents==0.24.0"]
+ai = ["openai-agents==0.26.0"]
 
 [tool.setuptools.packages.find]
 include = ["helioforge*"]
@@ -62,7 +62,7 @@ dev = [
   "scipy-stubs==1.17.1.5",
   "types-shapely==2.2.0.20261122",
   "playwright==1.65.2",
-  "openai-agents==0.24.0",
+  "openai-agents==0.26.0",
 ]
 
 # Pytest assertions are executable test contracts, never production input validation.
