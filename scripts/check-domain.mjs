@@ -38,7 +38,7 @@ assert.ok(files.includes('models/filter.js'),'search script must be deployed');
 const expectedPolicy=domainSecurityPolicy([...indexablePages.map(([file])=>file),'run/index.html'].map(read));
 assert.ok(headers.includes(`/*\n  Content-Security-Policy: ${expectedPolicy}\n`),'Global CSP must match this exact release');
 if(site.engineeringHero===true){
- assert.ok(overview.includes('<h1>Explore the system.<br>Understand its limits.</h1>'));
+ assert.ok(overview.includes('<h1>Hybrid Energy Simulator — Explore the System, Understand Its Limits</h1>'));
  assert.ok(overview.includes('href="/run/">Open HelioForge preview'));
  assert.ok(overview.includes('src="/preview.png"'));
  assert.ok(overview.includes('<khan-grid-hero site="mkgrid" mode="video"'));

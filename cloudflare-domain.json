@@ -3,8 +3,8 @@
   "project": "mkgrid-helioforge",
   "engineeringHero": true,
   "engineeringHeroSite": "mkgrid",
-  "title": "HelioForge Energy Lab | Hybrid Energy Research & Learning",
-  "description": "Explore hybrid-energy architectures, learning activities and bundled scenario results in HelioForge\u2019s free browser research preview.",
+  "title": "Hybrid Energy Simulator | HelioForge Energy Lab",
+  "description": "HelioForge: a free hybrid energy simulator in your browser. Explore 36 hybrid architectures, 36 lessons and bounded 24-hour energy balances. No sign-in.",
   "aliases": [
     "www.mkgrid.co.technology"
   ]
