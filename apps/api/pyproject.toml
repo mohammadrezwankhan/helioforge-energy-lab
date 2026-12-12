@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = [
   "fastapi==0.163.2",
   "starlette==1.10.0",
-  "uvicorn==0.54.0",
+  "uvicorn==0.55.0",
   "pydantic==2.14.4",
   "numpy==2.4.6",
   "scipy==1.17.1",
