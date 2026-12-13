@@ -38,7 +38,7 @@ assert.ok(files.includes('models/filter.js'),'search script must be deployed');
 const expectedPolicy=domainSecurityPolicy([...indexablePages.map(([file])=>file),'run/index.html'].map(read));
 assert.ok(headers.includes(`/*\n  Content-Security-Policy: ${expectedPolicy}\n`),'Global CSP must match this exact release');
 if(site.engineeringHero===true){
- assert.ok(overview.includes('<h1>Explore the system.<br>Understand its limits.</h1>'));
+ assert.ok(overview.includes('<h1>Hybrid Energy Simulator — Explore the System, Understand Its Limits</h1>'));
  assert.ok(overview.includes('href="/run/">Open HelioForge preview'));
  assert.ok(overview.includes('src="/preview.png"'));
  assert.ok(overview.includes('<khan-grid-hero site="mkgrid" mode="video"'));
@@ -129,7 +129,7 @@ assert.ok(read('methodology/index.html').includes('separate synthetic wind-marke
 const robots=read('robots.txt');
 for(const bot of ['Googlebot','Bingbot','OAI-SearchBot','GPTBot','PerplexityBot','Claude-SearchBot'])assert.ok(robots.includes(['User-agent: '+bot,'Allow: /'].join(String.fromCharCode(10))));
 const full=read('llms-full.txt');
-for(const phrase of ['Explore the system.','Privacy and local state','Catalogue coverage','https://mktrade.co.business/methodology/','Check one synthetic noon balance by hand.','Use version words precisely.','One contract for each named study.'])assert.ok(full.includes(phrase),'llms-full.txt missing '+phrase);
+for(const phrase of ['Hybrid Energy Simulator — Explore the System, Understand Its Limits','Privacy and local state','Catalogue coverage','https://mktrade.co.business/methodology/','Check one synthetic noon balance by hand.','Use version words precisely.','One contract for each named study.'])assert.ok(full.includes(phrase),'llms-full.txt missing '+phrase);
 assert.ok(hasGuideLink(read('llms.txt'),'Maintainer profile',profileUrl));
 const tokenFile='d73dcd8fd6c59242d9d6f9998bf756f5.txt';
 assert.ok(tokenFile.endsWith('.txt')); assert.match(tokenFile.slice(0,-4),/^[a-f0-9]{32}$/);
