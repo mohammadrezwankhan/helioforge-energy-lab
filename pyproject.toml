@@ -10,7 +10,7 @@ dev = [
   "scipy-stubs==1.17.1.5",
   "types-shapely==2.2.0.20261122",
   "playwright==1.65.2",
-  "openai-agents==0.26.0",
+  "openai-agents==0.26.2",
 ]
 
 [tool.ruff]
