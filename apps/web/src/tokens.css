@@ -40,14 +40,21 @@
   --text-title: 1.125rem;
 
   --bg: var(--color-paper);
+  --surface: var(--color-paper-2);
+  --surface-2: var(--color-paper-3);
+  --border: var(--color-rule);
   --sidebar: var(--color-paper);
   --panel: var(--color-paper-2);
   --panel-hover: var(--color-paper-3);
   --line: var(--color-rule);
   --text: var(--color-ink);
+  --text-muted: var(--color-muted);
   --muted: var(--color-muted);
   --subtle: var(--color-muted);
   --accent: var(--color-accent);
+  --chart-grid: var(--color-rule);
+  --chart-axis: var(--color-rule-2);
+  --chart-text: var(--color-muted);
   --teal: var(--color-accent);
   --amber: var(--color-accent);
   --danger: var(--color-accent);
@@ -55,4 +62,29 @@
   --shadow: none;
   --motion-fast: 90ms;
   --motion-medium: 120ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-paper: #f8f6f2;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #efebe3;
+  --color-ink: #1a1124;
+  --color-ink-2: #2c1e3d;
+  --color-muted: #5a3d73;
+  --color-rule: #c5b4d6;
+  --color-rule-2: #9b3535;
+  --color-accent: #a64d00;
+  --color-accent-ink: #ffffff;
+  --color-focus: #6b21a8;
+  --color-accent-wash: #f3ece1;
+  --glyph-0: #efebe3;
+  --glyph-1: #c5b4d6;
+  --glyph-2: #9b3535;
+  --glyph-3: #a64d00;
+  --glyph-4: #a64d00;
+  --glyph-5: #5a3d73;
+  --glyph-6: #2c1e3d;
+  --glyph-7: #1a1124;
 }

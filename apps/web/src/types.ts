@@ -55,6 +55,6 @@ namespace HF { // eslint-disable-line @typescript-eslint/no-namespace, @typescri
     defaults: { storage: Inputs; finance: Inputs; pv: Inputs; forecast: Inputs; acquisition: Inputs; reliability: Inputs; sustainability: Inputs };
     professional_context: { user_reported_pv_pipeline_gwp: string; as_of: string; note: string };
   }
-  export interface ViewState { champion?: ChampionState; hybrid: HybridState; page: Page; connected: boolean; busy: boolean; data: Dashboard; marketFilter: string; search: string; chartMode: 'dispatch' | 'prices'; forecastYears: number; runs: RunRecord[]; motionOff: boolean }
+  export interface ViewState { champion?: ChampionState; hybrid: HybridState; page: Page; connected: boolean; busy: boolean; data: Dashboard; marketFilter: string; search: string; chartMode: 'dispatch' | 'prices'; forecastYears: number; runs: RunRecord[]; motionOff: boolean; theme?: 'dark' | 'light' }
   export interface Series { name: string; values: number[]; color: string; dashed?: boolean; area?: boolean }
 }
