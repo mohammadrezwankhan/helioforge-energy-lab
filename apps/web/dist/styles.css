@@ -70,6 +70,7 @@
   --color-paper: #f8f6f2;
   --color-paper-2: #ffffff;
   --color-paper-3: #efebe3;
+  --panel-hover: var(--color-paper-3);
   --color-ink: #1a1124;
   --color-ink-2: #2c1e3d;
   --color-muted: #5a3d73;
@@ -1413,6 +1414,10 @@ kbd {
 
 .icon-button:hover {
   border-color: var(--color-rule-2);
+}
+
+.theme-toggle {
+  border-color: var(--color-rule);
 }
 
 .mobile-menu {
@@ -4880,13 +4885,15 @@ footer .release-provenance nav {
 
 @media (max-width: 600px) {
   .topbar-right {
-    display: grid;
-    grid-template-columns: repeat(4, auto);
-    justify-content: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
   }
 
   .command-trigger {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
     width: 100%;
     justify-content: flex-start;
   }
@@ -4896,7 +4903,7 @@ footer .release-provenance nav {
   }
 
   .connection-chip {
-    grid-column: 1 / span 2;
+    flex: 0 1 auto;
     justify-content: flex-start;
   }
 
@@ -5112,11 +5119,11 @@ footer .release-provenance nav {
   }
 
   .topbar-right {
-    grid-template-columns: repeat(3, auto);
+    gap: 4px;
   }
 
   .connection-chip {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
   }
 
   .interval-readout {
