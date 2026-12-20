@@ -537,6 +537,7 @@ var HF;
         grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
         battery: '<rect x="2" y="6" width="18" height="12" rx="3"/><path d="M23 10v4M11 8l-3 5h5l-2 4"/>',
         sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>',
         atom: '<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/>',
         globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/>',
         chart: '<path d="M3 3v18h18M6 16l4-6 4 3 6-8"/><path d="M16 5h4v4"/>',
@@ -4157,7 +4158,7 @@ var HF;
         if (!page)
             throw new Error('Overview page metadata is missing.');
         return `<a class="skip-link" href="#main-content">Skip to content</a><aside class="sidebar" id="sidebar"><a class="brand" href="#overview">${HF.brandMark()}<div>helioforge<span>ENERGY INTELLIGENCE</span></div></a><button type="button" class="workspace-picker" data-champion-action="workspace"><span class="workspace-logo">${HF.icon('layers', 18)}</span><div>Research workspace<small>Saved setups & local recovery</small></div>${HF.icon('down', 13)}</button><nav aria-label="Main navigation">${HF.PAGES.map((p) => `${p.group ? `<p class="nav-group">${p.group}</p>` : ''}<button data-nav="${p.id}" class="nav-item ${pageId === p.id ? 'selected' : ''}" ${pageId === p.id ? 'aria-current="page"' : ''}>${HF.icon(p.icon, 18)}<span>${p.title}</span>${p.id === 'council' ? '<span class="nav-badge">8+1</span>' : ''}</button>`).join('')}</nav><div class="sidebar-bottom"><div class="open-source-card">${HF.icon('code', 20)}<strong>Built to be questioned.</strong><p>Open models. Visible assumptions.<br>Evidence you can inspect.</p><button data-action="methodology" class="text-link">Explore methodology ${HF.icon('diagonal', 13)}</button></div><div class="profile"><span class="avatar">HF</span><div>Energy R&D team<small>Champion · local edition</small></div><span class="presence"></span></div></div></aside>
-    <div class="app-main"><header class="topbar"><div class="breadcrumb"><button class="icon-button mobile-menu" data-action="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">${HF.icon('menu', 21)}</button><span>Workspace</span>${HF.icon('arrow', 12)}<strong>${page.title}</strong></div><div class="topbar-right"><button class="command-trigger" data-champion-action="commands" aria-label="Find anything Ctrl K: commands and architectures">${HF.icon('search', 16)}<span>Find anything</span> <kbd>Ctrl K</kbd></button><button class="connection-chip ${state.connected ? 'online' : ''}" data-action="reconnect" title="Reconnect to the local API"><i></i>${state.connected ? 'API<span class="connection-detail"> connected</span>' : '<span class="connection-detail">Snapshot </span>preview'}</button><span class="topbar-divider"></span><button class="icon-button" data-action="motion" aria-label="${state.motionOff ? 'Enable' : 'Reduce'} animations" aria-pressed="${String(state.motionOff)}">${HF.icon(state.motionOff ? 'play' : 'pause', 16)}</button><button class="icon-button" data-action="history" aria-label="Open analysis history">${HF.icon('clock', 19)}</button><span class="avatar top-avatar">HF</span></div></header>
+    <div class="app-main"><header class="topbar"><div class="breadcrumb"><button class="icon-button mobile-menu" data-action="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">${HF.icon('menu', 21)}</button><span>Workspace</span>${HF.icon('arrow', 12)}<strong>${page.title}</strong></div><div class="topbar-right"><button class="command-trigger" data-champion-action="commands" aria-label="Find anything Ctrl K: commands and architectures">${HF.icon('search', 16)}<span>Find anything</span> <kbd>Ctrl K</kbd></button><button class="connection-chip ${state.connected ? 'online' : ''}" data-action="reconnect" title="Reconnect to the local API"><i></i>${state.connected ? 'API<span class="connection-detail"> connected</span>' : '<span class="connection-detail">Snapshot </span>preview'}</button><span class="topbar-divider"></span><button type="button" class="icon-button theme-toggle" data-action="theme" aria-label="Switch to ${state.theme === 'light' ? 'dark' : 'light'} theme" aria-pressed="${String(state.theme === 'light')}">${HF.icon(state.theme === 'light' ? 'moon' : 'sun', 16)}</button><button class="icon-button" data-action="motion" aria-label="${state.motionOff ? 'Enable' : 'Reduce'} animations" aria-pressed="${String(state.motionOff)}">${HF.icon(state.motionOff ? 'play' : 'pause', 16)}</button><button class="icon-button" data-action="history" aria-label="Open analysis history">${HF.icon('clock', 19)}</button><span class="avatar top-avatar">HF</span></div></header>
     <main id="main-content" tabindex="-1"><div class="page-heading"><div><div class="page-kicker">HELIOFORGE / HYBRID ENERGY WORKBENCH</div><h1>${page.title}<span class="beta-label">Terminal · 2.0</span></h1><p>${page.subtitle}</p></div><div class="page-tools">${['hybrid', 'lessons', 'compare'].includes(pageId) ? '' : `<label class="select-wrap context-select">${HF.icon('globe', 16)}<span class="sr-only">Analysis market</span><select id="context-market" ${state.busy ? 'disabled' : ''}>${state.data.markets.map((m) => `<option value="${m.code}" ${m.code === state.data.market ? 'selected' : ''}>${m.name}</option>`).join('')}</select></label>`}<button class="btn secondary" data-action="export-evidence" aria-label="Export evidence">${HF.icon('download', 16)}<span>Export evidence</span></button></div></div><div class="data-ribbon"><span><i></i> SYNTHETIC DATA</span><p>Illustrative scenarios, not live market data or investment advice.</p><button data-action="methodology">Model boundaries ${HF.icon('diagonal', 13)}</button></div><div id="champion-toolbar">${HF.championToolbar(state)}</div><div id="page-content">${content(state)}</div><footer><span>${HF.brandMark()} helioforge <b>·</b> Open energy intelligence</span><span>Transparent by design. Human decisions, always.</span>${HF.releaseProvenanceMarkup()}</footer></main></div><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="celebration" class="celebration" aria-hidden="true"></div><dialog id="modal" aria-labelledby="modal-title"></dialog>`;
     }
     HF.shell = shell;
@@ -9487,8 +9488,12 @@ var HF;
             throw new Error('Missing application root.');
         const media = window.matchMedia('(prefers-reduced-motion: reduce)');
         let savedMotion = false;
+        let savedTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
         try {
             savedMotion = localStorage.getItem('hf-motion-off') === 'true';
+            const storedTheme = localStorage.getItem('theme');
+            if (storedTheme === 'light' || storedTheme === 'dark')
+                savedTheme = storedTheme;
         }
         catch {
             /* Storage can be blocked. */
@@ -9506,6 +9511,7 @@ var HF;
             forecastYears: 20,
             runs: [],
             motionOff: media.matches || savedMotion,
+            theme: savedTheme,
         };
         state.champion = HF.initialChampionState(state.hybrid);
         const modelDrafts = new Map();
@@ -9555,6 +9561,10 @@ var HF;
                     .forEach((field) => (field.disabled = true));
             }
             document.documentElement.dataset.motion = state.motionOff ? 'off' : 'on';
+            document.documentElement.dataset.theme = state.theme ?? 'dark';
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta)
+                themeMeta.content = state.theme === 'light' ? '#f8f6f2' : '#100b18';
             for (const form of document.querySelectorAll('form[data-model]')) {
                 const draft = modelDrafts.get(HF.requiredPresent(form.dataset.model, 'form.dataset.model'));
                 if (draft) {
@@ -9952,6 +9962,17 @@ var HF;
                 await connect(state.data.market, true);
             else if (name === 'menu')
                 setMobileMenu(!document.getElementById('sidebar')?.classList.contains('mobile-open'));
+            else if (name === 'theme') {
+                state.theme = state.theme === 'light' ? 'dark' : 'light';
+                try {
+                    localStorage.setItem('theme', state.theme);
+                }
+                catch {
+                    /* Optional preference only. */
+                }
+                render();
+                toast(state.theme === 'light' ? 'Light theme enabled.' : 'Dark theme enabled.');
+            }
             else if (name === 'motion') {
                 state.motionOff = !state.motionOff;
                 try {
