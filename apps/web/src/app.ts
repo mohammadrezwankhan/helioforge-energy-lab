@@ -5,8 +5,12 @@ namespace HF { // eslint-disable-line @typescript-eslint/no-namespace, @typescri
     if (!root) throw new Error('Missing application root.');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let savedMotion = false;
+    let savedTheme: 'dark' | 'light' =
+      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
     try {
       savedMotion = localStorage.getItem('hf-motion-off') === 'true';
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
     } catch {
       /* Storage can be blocked. */
     }
@@ -23,6 +27,7 @@ namespace HF { // eslint-disable-line @typescript-eslint/no-namespace, @typescri
       forecastYears: 20,
       runs: [],
       motionOff: media.matches || savedMotion,
+      theme: savedTheme,
     };
     state.champion = initialChampionState(state.hybrid);
     const modelDrafts = new Map<string, Record<string, string>>();
@@ -84,6 +89,9 @@ namespace HF { // eslint-disable-line @typescript-eslint/no-namespace, @typescri
           .forEach((field) => (field.disabled = true));
       }
       document.documentElement.dataset.motion = state.motionOff ? 'off' : 'on';
+      document.documentElement.dataset.theme = state.theme ?? 'dark';
+      const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = state.theme === 'light' ? '#f8f6f2' : '#100b18';
       for (const form of document.querySelectorAll<HTMLFormElement>('form[data-model]')) {
         const draft = modelDrafts.get(HF.requiredPresent(form.dataset.model, 'form.dataset.model'));
         if (draft) {
@@ -563,7 +571,16 @@ namespace HF { // eslint-disable-line @typescript-eslint/no-namespace, @typescri
       else if (name === 'reconnect') await connect(state.data.market, true);
       else if (name === 'menu')
         setMobileMenu(!document.getElementById('sidebar')?.classList.contains('mobile-open'));
-      else if (name === 'motion') {
+      else if (name === 'theme') {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', state.theme);
+        } catch {
+          /* Optional preference only. */
+        }
+        render();
+        toast(state.theme === 'light' ? 'Light theme enabled.' : 'Dark theme enabled.');
+      } else if (name === 'motion') {
         state.motionOff = !state.motionOff;
         try {
           localStorage.setItem('hf-motion-off', String(state.motionOff));
