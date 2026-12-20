@@ -70,6 +70,7 @@
   --color-paper: #f8f6f2;
   --color-paper-2: #ffffff;
   --color-paper-3: #efebe3;
+  --panel-hover: var(--color-paper-3);
   --color-ink: #1a1124;
   --color-ink-2: #2c1e3d;
   --color-muted: #5a3d73;
