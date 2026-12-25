@@ -61,7 +61,7 @@ dev = [
   "hypothesis==6.170.36",
   "scipy-stubs==1.17.1.5",
   "types-shapely==2.2.0.20261204",
-  "playwright==1.65.3",
+  "playwright==1.66.0",
   "openai-agents==0.26.2",
 ]
 
