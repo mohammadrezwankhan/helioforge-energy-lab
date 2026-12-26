@@ -1,4 +1,4 @@
-# OpenGrep v1.33.1 runtime baseline; wcmatch 11.2 security override requires scanner CI verification.
+# OpenGrep v1.33.1 runtime baseline; wcmatch 13.0 security override requires scanner CI verification.
 attrs>=21.3
 boltons~=21.0
 click-option-group~=0.5
