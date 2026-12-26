@@ -727,7 +727,9 @@ class Builder:
                             ["dpkg-deb", "-x", str(path), str(staging_path)],
                         )
                         verify_text_only_deb_extraction(asset, staging_path)
-                        shutil.copytree(staging_path, destination, dirs_exist_ok=True)
+                        shutil.copytree(
+                            staging_path, destination, symlinks=True, dirs_exist_ok=True
+                        )
                 else:
                     self.command(
                         "extract-" + asset["name"],

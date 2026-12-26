@@ -358,9 +358,9 @@ class Gate:
             native_report = json.loads(
                 (self.out / "native-scanner/native-dependencies.json").read_text()
             )
-            manifest = load_manifest()
+            native_manifest = load_manifest()
             native_counts = inspect_audit_report(
-                native_report, audit_queries(manifest), manifest=manifest
+                native_report, audit_queries(native_manifest), manifest=native_manifest
             )
             self.coverage["native_scanner_analysis"] = native_counts
             native_code = 1 if native_counts["blocking_findings"] else 0
