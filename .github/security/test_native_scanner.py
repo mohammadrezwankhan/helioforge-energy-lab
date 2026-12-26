@@ -40,12 +40,12 @@ class WcmatchSecurityBackportTests(unittest.TestCase):
             setup.write_text('install_requires = [\\n    "wcmatch~=8.3",\\n]\\n')
             native_scanner.patch_wcmatch_requirement(setup)
             updated = setup.read_text()
-            self.assertIn('"wcmatch>=11.2,<12",', updated)
+            self.assertIn('"wcmatch>=13.0,<14",', updated)
             self.assertNotIn("wcmatch~=8.3", updated)
 
     def test_unexpected_or_duplicate_contract_is_rejected(self) -> None:
         for original in (
-            'install_requires = ["wcmatch>=11.2",]\\n',
+            'install_requires = ["wcmatch>=13.0",]\\n',
             'install_requires = []\\n',
             'install_requires = ["wcmatch~=8.3", "wcmatch~=8.3",]\\n',
         ):
