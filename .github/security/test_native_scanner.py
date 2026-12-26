@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import datetime
 import io
 import json
 import subprocess
@@ -376,6 +377,127 @@ class BuildFailureEvidenceTests(unittest.TestCase):
             report = json.loads((root / "logs/native-build-stages.json").read_text())
             self.assertEqual(report[0]["status"], "failed")
             self.assertIn("TimeoutExpired", report[0]["error"])
+
+
+class VexAuditExceptionTests(unittest.TestCase):
+    """Fail-closed, version-pinned, time-boxed VEX exception enforcement."""
+
+    def _manifest(self, **overrides: Any) -> dict[str, Any]:
+        exception: dict[str, Any] = {
+            "id": "UBUNTU-CVE-2026-156668",
+            "ecosystem": "Ubuntu:24.04:LTS",
+            "package": "apparmor",
+            "version": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+            "status": "not_affected",
+            "justification": "vulnerable_code_not_present",
+            "reason": "Only plain-text profile extracted; libapparmor1 is absent.",
+            "expires_on": "2027-03-31",
+        }
+        exception.update(overrides)
+        return {
+            "scanner": {"name": "opengrep", "version": "1.33.1"},
+            "installed_packages": {},
+            "additional_audited_components": [],
+            "assets": [
+                {
+                    "name": "apparmor-profiles",
+                    "kind": "deb",
+                    "audit": {
+                        "package": {
+                            "ecosystem": "Ubuntu:24.04:LTS",
+                            "name": "apparmor",
+                        },
+                        "version": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+                    },
+                    "audit_exceptions": [exception],
+                }
+            ],
+        }
+
+    def test_exact_match_unexpired_exception_passes_and_records_suppressed(self) -> None:
+        manifest = self._manifest()
+        queries = native_scanner.audit_queries(manifest)
+        report = {
+            "status": "passed",
+            "queries": queries,
+            "results": [{"vulns": [{"id": "UBUNTU-CVE-2026-156668"}]}],
+        }
+        counts = native_scanner.inspect_audit_report(
+            report, queries, manifest=manifest, today=datetime.date(2026, 12, 26)
+        )
+        self.assertEqual(counts["blocking_findings"], 0)
+        self.assertEqual(counts["suppressed_advisories"], 1)
+
+    def test_different_cve_id_on_same_version_fails_closed(self) -> None:
+        manifest = self._manifest()
+        queries = native_scanner.audit_queries(manifest)
+        exceptions = native_scanner.load_audit_exceptions(
+            manifest, today=datetime.date(2026, 12, 26)
+        )
+        findings = native_scanner.inspect_osv(
+            {"results": [{"vulns": [{"id": "UBUNTU-CVE-2026-999999"}]}]}, 1
+        )
+        blocking, suppressed = native_scanner.apply_audit_exceptions(
+            findings, queries, exceptions
+        )
+        self.assertEqual(len(blocking), 1)
+        self.assertEqual(suppressed, [])
+
+    def test_version_mismatch_fails_closed(self) -> None:
+        manifest = self._manifest(version="4.0.1really4.0.1-0ubuntu0.24.04.10")
+        with self.assertRaises(ValueError):
+            native_scanner.load_audit_exceptions(
+                manifest, today=datetime.date(2026, 12, 26)
+            )
+
+    def test_expired_exception_fails_closed(self) -> None:
+        manifest = self._manifest(expires_on="2026-12-25")
+        with self.assertRaises(RuntimeError):
+            native_scanner.load_audit_exceptions(
+                manifest, today=datetime.date(2026, 12, 26)
+            )
+
+    def test_missing_or_blank_required_fields_fail_closed(self) -> None:
+        for field in ("justification", "reason", "expires_on"):
+            with self.subTest(field=field):
+                manifest = self._manifest(**{field: "   "})
+                with self.assertRaises(ValueError):
+                    native_scanner.load_audit_exceptions(
+                        manifest, today=datetime.date(2026, 12, 26)
+                    )
+
+    def test_mixed_excepted_and_unexcepted_advisories_fail_closed(self) -> None:
+        manifest = self._manifest()
+        queries = native_scanner.audit_queries(manifest)
+        report = {
+            "status": "failed",
+            "queries": queries,
+            "results": [
+                {
+                    "vulns": [
+                        {"id": "UBUNTU-CVE-2026-156668"},
+                        {"id": "UBUNTU-CVE-2026-888888"},
+                    ]
+                }
+            ],
+        }
+        counts = native_scanner.inspect_audit_report(
+            report, queries, manifest=manifest, today=datetime.date(2026, 12, 26)
+        )
+        self.assertEqual(counts["suppressed_advisories"], 1)
+        self.assertEqual(counts["blocking_findings"], 1)
+
+    def test_text_only_deb_guard_rejects_elf_and_shared_libraries(self) -> None:
+        asset = self._manifest()["assets"][0]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "etc/apparmor.d").mkdir(parents=True)
+            (root / "etc/apparmor.d/bwrap").write_text("profile bwrap {}\n")
+            native_scanner.verify_text_only_deb_extraction(asset, root)
+            (root / "usr/lib").mkdir(parents=True)
+            (root / "usr/lib/libapparmor.so.1").write_bytes(b"\x7fELF\x02\x01\x01\x00")
+            with self.assertRaises(RuntimeError):
+                native_scanner.verify_text_only_deb_extraction(asset, root)
 
 
 if __name__ == "__main__":
