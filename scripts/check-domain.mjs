@@ -23,6 +23,7 @@ for(const [file,url] of indexablePages){
 const overviewGraph=JSON.parse(read('index.html').match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
 const appSchema=overviewGraph.find(entity=>entity['@type']==='SoftwareApplication');assert.ok(appSchema);for(const phrase of Object.values(CAPABILITY_COPY))assert.ok(appSchema.featureList.includes(phrase),'overview structured facts missing '+phrase);
 const overview=read('index.html'),headers=read('_headers'),heroDirectory='assets/engineering-hero/v1';
+assert.ok(headers.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload'));
 const boundary=overview.match(/<section class="boundary">([\s\S]*?)<\/section>/)?.[1];
 assert.ok(boundary,'overview must contain its capability boundary');
 assert.equal((boundary.match(/<ul\b/g)||[]).length,1,'capability boundary must contain one list');
@@ -60,6 +61,7 @@ if(site.engineeringHero===true){
  }
  const globalHeaders=headers.slice(0,headers.indexOf('/assets/engineering-hero/v1/index.html'));
  assert.ok(globalHeaders.includes('X-Frame-Options: DENY'));
+ assert.ok(globalHeaders.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload'));
  assert.ok(globalHeaders.includes('Content-Security-Policy: '+expectedPolicy));
 }else{
  assert.ok(!overview.includes('khan-grid-hero'));
